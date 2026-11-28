@@ -177,6 +177,7 @@ body {
 .cd { text-align: center; border-left: 2px solid var(--line); }
 .cd:first-child { border-left: none; }
 .cd-num { font-size: 54px; font-weight: 750; line-height: 1; color: var(--ink); }
+.cd-unit { display: block; font-size: 19px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
 .cd-num.today { color: var(--pacifica); font-size: 44px; }
 .cd-label { font-size: 21px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin-top: 7px; line-height: 1.15; }
 
@@ -786,10 +787,10 @@ function renderSemesterAndCountdowns() {
   }
   var cds = countdownList(todayKey);
   $('countdowns').innerHTML = cds.map(function (c) {
+    var unit = c.days === 1 ? 'day' : 'days';
     var num = c.days === 0 ? '<div class="cd-num today">Today!</div>'
-      : '<div class="cd-num tnum">' + c.days + '</div>';
-    var unit = c.days === 0 ? '' : (c.days === 1 ? 'day' : 'days');
-    return '<div class="cd">' + num + '<div class="cd-label">' + esc(c.label) + (unit ? ' · ' + unit : '') + '</div></div>';
+      : '<div class="cd-num tnum">' + c.days + '<span class="cd-unit">' + unit + '</span></div>';
+    return '<div class="cd">' + num + '<div class="cd-label">' + esc(c.label) + '</div></div>';
   }).join('');
 }
 
