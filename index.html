@@ -417,17 +417,76 @@ function nextOccurrenceDayNum(mo, d, todayN) {
   if (c < todayN) c = dayNum(y + 1, mo, d);
   return c;
 }
+function nthWeekdayDayNum(year, mo, weekday, n) {
+  var first = dayNum(year, mo, 1);
+  var wd = new Date(first * 86400000).getUTCDay();
+  return first + ((weekday - wd + 7) % 7) + (n - 1) * 7;
+}
+function lastWeekdayDayNum(year, mo, weekday) {
+  var next = mo === 12 ? dayNum(year + 1, 1, 1) : dayNum(year, mo + 1, 1);
+  var last = next - 1;
+  var wd = new Date(last * 86400000).getUTCDay();
+  return last - ((wd - weekday + 7) % 7);
+}
+function easterDayNum(year) {
+  /* Gregorian computus */
+  var a = year % 19, b = Math.floor(year / 100), c = year % 100;
+  var d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+  var g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  var i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
+  var m = Math.floor((a + 11 * h + 22 * l) / 451);
+  var mo = Math.floor((h + l - 7 * m + 114) / 31);
+  var da = ((h + l - 7 * m + 114) % 31) + 1;
+  return dayNum(year, mo, da);
+}
+function nextSpecialDayNum(fn, todayN) {
+  var y = new Date(todayN * 86400000).getUTCFullYear();
+  var c = fn(y);
+  if (c < todayN) c = fn(y + 1);
+  return c;
+}
+/* One-off major events: dropped automatically once the date passes. */
+var SPECIAL_EVENTS = [
+  { label: "Cohen's ISEE", date: '2026-12-05' },
+  { label: 'Josiah at Gruene Hall', date: '2026-12-06' },
+  { label: 'Denver Christmas Trip', date: '2026-12-22' },
+  { label: 'Ellis in Urinetown', date: '2027-01-09' },
+  { label: 'JTF West · Sacramento', date: '2027-02-05' },
+  { label: 'Phoebe Bridgers', date: '2027-05-04' },
+  { label: 'Noah Kahan · Houston', date: '2027-05-12' }
+];
 function countdownList(todayKey) {
   var t = keyToDayNum(todayKey);
-  var y = new Date(t * 86400000).getUTCFullYear();
-  var tg = thanksgivingDayNum(y);
-  if (tg < t) tg = thanksgivingDayNum(y + 1);
-  return [
-    { label: 'Thanksgiving', days: tg - t },
-    { label: "Ellis's Birthday", days: nextOccurrenceDayNum(12, 30, t) - t },
-    { label: "Cohen's Birthday", days: nextOccurrenceDayNum(3, 12, t) - t },
-    { label: 'Christmas', days: nextOccurrenceDayNum(12, 25, t) - t }
-  ];
+  var pool = [];
+  function add(label, dayN) { pool.push({ label: label, days: dayN - t }); }
+  function annual(label, mo, d) { add(label, nextOccurrenceDayNum(mo, d, t)); }
+  function special(label, fn) { add(label, nextSpecialDayNum(fn, t)); }
+  /* Family birthdays + anniversary */
+  annual("Cohen's Birthday", 3, 12);
+  annual("Leslie's Birthday", 8, 12);
+  annual("Chris's Birthday", 9, 30);
+  annual("Gray's Birthday", 10, 18);
+  annual("Ellis's Birthday", 12, 30);
+  annual('Wedding Anniversary', 11, 15);
+  /* Big holidays */
+  annual("New Year's Day", 1, 1);
+  annual("Valentine's Day", 2, 14);
+  special('Easter', easterDayNum);
+  special("Mother's Day", function (y) { return nthWeekdayDayNum(y, 5, 0, 2); });
+  special('Memorial Day', function (y) { return lastWeekdayDayNum(y, 5, 1); });
+  special("Father's Day", function (y) { return nthWeekdayDayNum(y, 6, 0, 3); });
+  annual('Independence Day', 7, 4);
+  special('Labor Day', function (y) { return nthWeekdayDayNum(y, 9, 1, 1); });
+  annual('Halloween', 10, 31);
+  special('Thanksgiving', thanksgivingDayNum);
+  annual('Christmas', 12, 25);
+  /* Major one-off events */
+  SPECIAL_EVENTS.forEach(function (ev) {
+    var n = keyToDayNum(ev.date);
+    if (n >= t) add(ev.label, n);
+  });
+  pool.sort(function (a, b) { return a.days - b.days; });
+  return pool.slice(0, 4);
 }
 /* === PURE MATH END === */
 
