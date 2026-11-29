@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1920, initial-scale=1">
@@ -491,18 +491,52 @@ function countdownList(todayKey) {
 }
 /* === PURE MATH END === */
 
-/* ---------- Clock + day/night theme (NRG Haze light by day, Haze Dark 7:00 p.m.-5:50 a.m. CT) ---------- */
-var THEME = 'light';
+/* ---------- Theme: dark (NRG Haze Dark) all day long — the light scheme was
+   hard to read from across the room. Accents rotate daily (below). -------- */
+var THEME = 'dark';
 var FORCED_THEME = null;
 try { FORCED_THEME = new URLSearchParams(location.search).get('theme'); } catch (e) {}
 var PAL_LIGHT = { steel: '#625862', accent: '#410074', wiCloud: '#625862', wiSun: '#FFC20E', wiDrop: '#410074', wiSnow: '#006AFF' };
 var PAL_DARK = { steel: '#E9C7FF', accent: '#E0AEFF', wiCloud: '#BCB8BC', wiSun: '#FFC20E', wiDrop: '#E0AEFF', wiSnow: '#E5FCFD' };
 function pal() { return THEME === 'dark' ? PAL_DARK : PAL_LIGHT; }
+/* Accent rotation: one accent per day, cycling through this list. All are
+   light tints chosen for contrast on the dark background. */
+var ACCENTS = [
+  { name: 'Purple', accent: '#E0AEFF', steel: '#E9C7FF', rgb: '224,174,255' },
+  { name: 'Sky', accent: '#8ECFFF', steel: '#CDE9FF', rgb: '142,207,255' },
+  { name: 'Mint', accent: '#8FF0D2', steel: '#C8F7E8', rgb: '143,240,210' },
+  { name: 'Gold', accent: '#FFD166', steel: '#FFE3A3', rgb: '255,209,102' },
+  { name: 'Coral', accent: '#FFB59E', steel: '#FFD6C7', rgb: '255,181,158' },
+  { name: 'Pink', accent: '#FFAFCC', steel: '#FFD3E4', rgb: '255,175,204' },
+  { name: 'Lime', accent: '#D4F78A', steel: '#ECFBC0', rgb: '212,247,138' }
+];
+var lastAccentIdx = null;
+function accentIndexForToday() {
+  var p = nowParts();
+  var dayOfYear = dayNum(p.y, p.mo, p.d) - dayNum(p.y, 1, 1);
+  return dayOfYear % ACCENTS.length;
+}
+function applyAccent() {
+  var idx = accentIndexForToday();
+  if (idx === lastAccentIdx) return;
+  lastAccentIdx = idx;
+  var a = ACCENTS[idx];
+  PAL_DARK.accent = a.accent;
+  PAL_DARK.steel = a.steel;
+  PAL_DARK.wiDrop = a.accent;
+  var el = document.documentElement;
+  el.style.setProperty('--pacifica', a.accent);
+  el.style.setProperty('--steel', a.steel);
+  el.style.setProperty('--band', 'rgba(' + a.rgb + ',0.10)');
+  el.style.setProperty('--band-strong', 'rgba(' + a.rgb + ',0.20)');
+  if (lastData) renderAll(lastData);
+}
 var lastThemeState = null;
 function applyTheme(dark) {
   THEME = dark ? 'dark' : 'light';
   if (dark) document.documentElement.setAttribute('data-theme', 'dark');
   else document.documentElement.removeAttribute('data-theme');
+  if (dark) applyAccent();
   if (lastData) renderAll(lastData);
 }
 function tickClock() {
@@ -520,12 +554,13 @@ function tickClock() {
   }).format(now);
   $('clockDate').textContent = dateStr;
 
-  var p = nowParts();
-  var mins = p.h * 60 + p.mi;
-  var dark = FORCED_THEME ? (FORCED_THEME === 'dark') : (mins >= 19 * 60 || mins < 5 * 60 + 50);
+  /* Dark all day; ?theme=light remains as a manual testing override only. */
+  var dark = FORCED_THEME ? (FORCED_THEME === 'dark') : true;
   if (dark !== lastThemeState) {
     lastThemeState = dark;
     applyTheme(dark);
+  } else if (dark) {
+    applyAccent(); /* picks up the new day's accent at midnight */
   }
 }
 
