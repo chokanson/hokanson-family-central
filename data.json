@@ -155,14 +155,14 @@
       }
     ]
   },
-  "agendaUpdatedAt": "2026-11-29T21:51:01.530Z",
+  "agendaUpdatedAt": "2026-11-29T22:06:08.771Z",
   "lock": {
     "battery": 90,
     "device": "Back Door Lock",
     "lock": "unlocked",
-    "observedAt": "2026-11-29T21:50:16+00:00"
+    "observedAt": "2026-11-29T22:05:19+00:00"
   },
-  "lockUpdatedAt": "2026-11-29T21:51:01.530Z",
+  "lockUpdatedAt": "2026-11-29T22:06:08.771Z",
   "nowPlaying": {
     "album": null,
     "albumArtUrl": null,
@@ -174,22 +174,22 @@
     "progressMs": 105435,
     "track": "Stolen Love"
   },
-  "nowPlayingUpdatedAt": "2026-11-29T21:51:01.530Z",
-  "serverNowISO": "2026-11-29T21:51:06.454Z",
+  "nowPlayingUpdatedAt": "2026-11-29T22:06:08.771Z",
+  "serverNowISO": "2026-11-29T22:06:20.512Z",
   "station": {
-    "feelsLikeF": 65.7,
+    "feelsLikeF": 65.1,
     "humidityPct": 40,
     "lightningLastHour": 0,
-    "observedAtISO": "2026-11-29T21:49:48+00:00",
+    "observedAtISO": "2026-11-29T16:04:48-06:00",
     "precipTodayIn": 0.012,
-    "pressureMb": 1014.7,
+    "pressureMb": 1015,
     "stationName": "Valkeith Red Chairs",
-    "tempF": 65.7,
-    "uv": 0.69,
-    "windAvgMph": 1.57,
-    "windGustMph": 4.47
+    "tempF": 65.1,
+    "uv": 0.8,
+    "windAvgMph": 3.36,
+    "windGustMph": 6.26
   },
-  "stationUpdatedAt": "2026-11-29T21:51:01.530Z",
+  "stationUpdatedAt": "2026-11-29T22:06:08.771Z",
   "thermostat": {
     "humidityPct": 55,
     "mode": "Cool",
@@ -200,10 +200,10 @@
   },
   "thermostatUpdatedAt": "2026-11-28T00:05:40.500Z",
   "watering": {
-    "observedAt": "2026-11-29T15:50:44-06:00",
+    "observedAt": "2026-11-29T16:05:47-06:00",
     "running": []
   },
-  "wateringUpdatedAt": "2026-11-29T21:51:01.530Z",
+  "wateringUpdatedAt": "2026-11-29T22:06:08.771Z",
   "weather": {
     "code": 1,
     "days": [
