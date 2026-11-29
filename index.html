@@ -53,8 +53,24 @@ body {
   gap: 18px;
   grid-template-columns: 880px 1fr 1fr;
   grid-template-rows: 228px 212px 152px 208px 156px;
-  transition: filter 1.2s ease;
+  transition: filter 1.2s ease, transform 2s ease;
 }
+
+/* Anti-burn-in: pixel-shift orbit (JS moves #app a few px every 10 min,
+   well inside the 26px padding, so nothing is ever clipped) and an
+   overnight screensaver (12:30-5:30 a.m.: black screen, slow-moving clock). */
+#saver {
+  position: fixed; inset: 0; background: #000; display: none; z-index: 50;
+}
+body.saver-on #saver { display: block; }
+body.saver-on #app { visibility: hidden; }
+#saverClock {
+  position: absolute; text-align: center; transition: left 2s ease, top 2s ease;
+  transform: translate(-50%, -50%);
+}
+#saverTime { font-size: 120px; font-weight: 700; line-height: 1; color: var(--muted); }
+#saverTime .ampm { font-size: 48px; font-weight: 600; color: var(--pacifica); margin-left: 14px; }
+#saverDate { font-size: 34px; font-weight: 550; color: var(--muted); margin-top: 10px; }
 
 .card {
   background: var(--card);
@@ -305,6 +321,7 @@ body {
 
     </div>
 <div id="staleNote"></div>
+<div id="saver"><div id="saverClock"><div id="saverTime" class="tnum"></div><div id="saverDate"></div></div></div>
 <script>
 'use strict';
 var TZ = 'America/Chicago';
@@ -561,6 +578,39 @@ function tickClock() {
     applyTheme(dark);
   } else if (dark) {
     applyAccent(); /* picks up the new day's accent at midnight */
+  }
+  applyOrbitAndSaver(p, hour, minute, ap, dateStr);
+}
+
+/* ---------- Anti-burn-in: pixel-shift orbit + overnight screensaver ------ */
+var ORBIT = [[0, 0], [6, 0], [6, 6], [0, 6], [-6, 6], [-6, 0], [-6, -6], [0, -6], [6, -6], [0, 0]];
+var lastOrbitStep = null;
+var SAVER_POS = [[30, 32], [68, 28], [50, 62], [28, 68], [70, 66], [50, 38]];
+var lastSaverPos = null;
+var FORCED_SAVER = null;
+try { FORCED_SAVER = new URLSearchParams(location.search).get('saver'); } catch (e) {}
+function applyOrbitAndSaver(p, hour, minute, ap, dateStr) {
+  /* Pixel shift: new offset every 10 minutes, ±6px inside the padding. */
+  var step = Math.floor(Date.now() / 600000) % ORBIT.length;
+  if (step !== lastOrbitStep) {
+    lastOrbitStep = step;
+    var o = ORBIT[step];
+    $('app').style.transform = 'translate(' + o[0] + 'px,' + o[1] + 'px)';
+  }
+  /* Screensaver 12:30-5:30 a.m. CT; ?saver=1 / ?saver=0 overrides for testing. */
+  var mins = p.h * 60 + p.mi;
+  var saverOn = FORCED_SAVER ? (FORCED_SAVER === '1') : (mins >= 30 && mins < 330);
+  document.body.classList.toggle('saver-on', saverOn);
+  if (!saverOn) return;
+  $('saverTime').innerHTML = esc(hour) + ':' + esc(minute) + '<span class="ampm">' + esc(ap) + '</span>';
+  $('saverDate').textContent = dateStr;
+  /* The saver clock itself moves every minute so it can't burn in either. */
+  var pos = Math.floor(Date.now() / 60000) % SAVER_POS.length;
+  if (pos !== lastSaverPos) {
+    lastSaverPos = pos;
+    var sp = SAVER_POS[pos];
+    $('saverClock').style.left = sp[0] + '%';
+    $('saverClock').style.top = sp[1] + '%';
   }
 }
 
