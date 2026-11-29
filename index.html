@@ -224,6 +224,18 @@ body.saver-on #app { visibility: hidden; }
 #semStats { font-size: 22px; font-weight: 600; color: var(--muted); line-height: 1.3; }
 #semStats b { color: var(--ink); font-weight: 700; }
 
+/* Info carousel (rotates every 30s; yields its slot to Sprinklers while watering) */
+#carousel { display: flex; flex-direction: column; padding: 14px 22px; }
+#carousel.hidden { display: none; }
+#carBody { flex: 1; display: flex; flex-direction: column; justify-content: center; transition: opacity 0.6s ease; }
+#carBody.fading { opacity: 0; }
+.car-big { font-size: 31px; font-weight: 700; line-height: 1.2; color: var(--ink); }
+.car-sub { font-size: 21px; font-weight: 550; line-height: 1.3; color: var(--muted); margin-top: 5px; }
+.car-quote { font-size: 24px; font-weight: 600; line-height: 1.35; color: var(--ink); font-style: italic; }
+#carDots { display: flex; gap: 7px; margin-top: 8px; }
+#carDots span { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+#carDots span.on { background: var(--pacifica); }
+
 /* Sprinklers */
 #sprinklers { display: flex; flex-direction: column; justify-content: center; }
 #midRow.three #spState { font-size: 30px; }
@@ -306,7 +318,13 @@ body.saver-on #app { visibility: hidden; }
     <div id="semStats" class="tnum"></div>
   </section>
 
-  <section class="card" id="sprinklers">
+  <section class="card" id="carousel">
+    <div class="tile-title" id="carTitle">Around the House</div>
+    <div id="carBody"></div>
+    <div id="carDots"></div>
+  </section>
+
+  <section class="card hidden" id="sprinklers">
     <div class="tile-title">Sprinklers</div>
     <div id="spState">—</div>
     <div id="spSub"></div>
@@ -678,7 +696,10 @@ function renderWatering(w) {
   /* Idle: Sprinklers leaves the middle row; Now Spinning and Semester split it.
      Watering: the middle row splits three ways. */
   $('sprinklers').classList.toggle('hidden', running.length === 0);
-  $('midRow').classList.toggle('three', running.length > 0);
+  $('carousel').classList.toggle('hidden', running.length > 0);
+  /* Always three cards in the row now: the carousel holds the third slot
+     and yields it to Sprinklers while a zone is watering. */
+  $('midRow').classList.add('three');
   if (running.length) {
     var r = running[0];
     $('spState').textContent = 'Watering: ' + r.zone;
@@ -879,6 +900,115 @@ function renderSemesterAndCountdowns() {
   }).join('');
 }
 
+/* ---------- Info carousel: Trash, Sun & Moon, Daily Stoic ---------- */
+var QUOTES = [
+  { text: 'We suffer more often in imagination than in reality.', by: 'Seneca' },
+  { text: 'It is not that we have a short time to live, but that we waste a great deal of it.', by: 'Seneca' },
+  { text: 'If a man knows not to which port he sails, no wind is favorable.', by: 'Seneca' },
+  { text: 'Begin at once to live, and count each separate day as a separate life.', by: 'Seneca' },
+  { text: 'He who is brave is free.', by: 'Seneca' },
+  { text: 'The impediment to action advances action. What stands in the way becomes the way.', by: 'Marcus Aurelius' },
+  { text: 'Very little is needed to make a happy life; it is all within yourself.', by: 'Marcus Aurelius' },
+  { text: 'When you arise in the morning, think of what a precious privilege it is to be alive.', by: 'Marcus Aurelius' },
+  { text: 'The soul becomes dyed with the color of its thoughts.', by: 'Marcus Aurelius' },
+  { text: 'Waste no more time arguing what a good man should be. Be one.', by: 'Marcus Aurelius' },
+  { text: 'No man is free who is not master of himself.', by: 'Epictetus' },
+  { text: 'First say to yourself what you would be; and then do what you have to do.', by: 'Epictetus' },
+  { text: 'He is a wise man who does not grieve for the things which he has not, but rejoices for those which he has.', by: 'Epictetus' },
+  { text: 'It is difficulties that show what men are.', by: 'Epictetus' }
+];
+function fmtDayLabel(dayN, todayN) {
+  if (dayN === todayN) return 'Today';
+  if (dayN === todayN + 1) return 'Tomorrow';
+  var dt = new Date(dayN * 86400000);
+  var names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return names[dt.getUTCDay()] + ' ' + months[dt.getUTCMonth()] + ' ' + dt.getUTCDate();
+}
+function nextWeekdayNum(todayN, weekday) {
+  var wd = new Date(todayN * 86400000).getUTCDay();
+  return todayN + ((weekday - wd + 7) % 7);
+}
+function nextHeavyTrashNum(todayN) {
+  /* Maplewood: regular garbage day (Tue) in the second week (8th-14th) of even months. */
+  for (var n = todayN; n < todayN + 220; n++) {
+    var dt = new Date(n * 86400000);
+    if (dt.getUTCDay() === 2 && dt.getUTCDate() >= 8 && dt.getUTCDate() <= 14 && (dt.getUTCMonth() + 1) % 2 === 0) return n;
+  }
+  return todayN;
+}
+function moonPhase(todayN) {
+  var synodic = 29.53059;
+  var age = ((todayN - dayNum(2000, 1, 6)) % synodic + synodic) % synodic;
+  var illum = Math.round(100 * (1 - Math.cos(2 * Math.PI * age / synodic)) / 2);
+  var names = ['New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous', 'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent'];
+  var idx = Math.floor(((age / synodic) * 8 + 0.5)) % 8;
+  return { name: names[idx], illum: illum };
+}
+function fmtSunTime(iso) {
+  if (!iso) return '—';
+  var hh = parseInt(iso.slice(11, 13), 10), mm = iso.slice(14, 16);
+  var ap = hh >= 12 ? 'PM' : 'AM';
+  var h12 = hh % 12; if (h12 === 0) h12 = 12;
+  return h12 + ':' + mm + ' ' + ap;
+}
+function carouselPanels(todayKey) {
+  var t = keyToDayNum(todayKey);
+  var panels = [];
+  var trash = nextWeekdayNum(t, 2);
+  var heavy = nextHeavyTrashNum(t);
+  panels.push({
+    title: 'Trash & Recycling',
+    html: '<div class="car-big">Pickup ' + esc(fmtDayLabel(trash, t)) + '</div>' +
+      '<div class="car-sub">Heavy trash: ' + esc(fmtDayLabel(heavy, t)) + '</div>'
+  });
+  if (lastData && lastData.weather && lastData.weather.days && lastData.weather.days[0]) {
+    var d0 = lastData.weather.days[0];
+    var moon = moonPhase(t);
+    panels.push({
+      title: 'Sun & Moon',
+      html: '<div class="car-big">☀ ' + fmtSunTime(d0.sunrise) + ' · ☾ ' + fmtSunTime(d0.sunset) + '</div>' +
+        '<div class="car-sub">' + esc(moon.name) + ' · ' + moon.illum + '% lit</div>'
+    });
+  }
+  var p = nowParts();
+  var doy = dayNum(p.y, p.mo, p.d) - dayNum(p.y, 1, 1);
+  var q = QUOTES[doy % QUOTES.length];
+  panels.push({
+    title: 'Daily Stoic',
+    html: '<div class="car-quote">“' + esc(q.text) + '”</div>' +
+      '<div class="car-sub">— ' + esc(q.by) + '</div>'
+  });
+  return panels;
+}
+var lastCarIdx = null;
+var lastCarCount = null;
+var carSwapTimer = null;
+function renderCarousel() {
+  var p = nowParts();
+  var panels = carouselPanels(dateKey(p.y, p.mo, p.d));
+  if (!panels.length) return;
+  if (panels.length !== lastCarCount) { lastCarCount = panels.length; lastCarIdx = null; }
+  var idx = Math.floor(Date.now() / 30000) % panels.length;
+  if (idx === lastCarIdx) return;
+  lastCarIdx = idx;
+  var show = function () {
+    $('carTitle').textContent = panels[idx].title;
+    $('carBody').innerHTML = panels[idx].html;
+    $('carDots').innerHTML = panels.map(function (_, i) {
+      return '<span class="' + (i === idx ? 'on' : '') + '"></span>';
+    }).join('');
+    $('carBody').classList.remove('fading');
+  };
+  if ($('carBody').innerHTML) {
+    $('carBody').classList.add('fading');
+    if (carSwapTimer) clearTimeout(carSwapTimer);
+    carSwapTimer = setTimeout(show, 350);
+  } else {
+    show();
+  }
+}
+
 /* ---------- Data loading + stale ---------- */
 var lastData = null;
 function renderAll(data) {
@@ -891,6 +1021,7 @@ function renderAll(data) {
   renderAgenda(data.agenda);
   renderForecast(data.weather);
   renderSemesterAndCountdowns();
+  renderCarousel();
 }
 function dataAgeMs() {
   if (!lastData) return Infinity;
@@ -924,10 +1055,12 @@ function loadData() {
 tickClock();
 setInterval(tickClock, 1000);
 renderSemesterAndCountdowns();
+renderCarousel();
 loadData();
 setInterval(loadData, 120000);
 setInterval(checkStale, 30000);
 setInterval(renderSemesterAndCountdowns, 60000);
+setInterval(renderCarousel, 1000);
 </script>
 </body>
 </html>
