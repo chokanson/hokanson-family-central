@@ -2,242 +2,242 @@
   "agenda": {
     "events": [
       {
-        "allDay": false,
-        "calendarName": "Family",
-        "endISO": "2026-12-07T08:30:00-06:00",
-        "location": "Meyerland Performing & Visual Arts Middle School\n10410 Manhattan Dr, Houston, TX 77096, United States",
+        "title": "MG: tk E & Cameron to school ",
         "startISO": "2026-12-07T08:00:00-06:00",
-        "title": "MG: tk E & Cameron to school "
-      },
-      {
+        "endISO": "2026-12-07T08:30:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-07T17:15:00-06:00",
-        "location": "Meyerland Martial Arts & Fitness, 8600 Hillcroft Ave, Houston, TX 77096, USA",
+        "location": "Meyerland Performing & Visual Arts Middle School\n10410 Manhattan Dr, Houston, TX 77096, United States"
+      },
+      {
+        "title": "(Cohen) 🥋 Karate Class: Core Curriculum",
         "startISO": "2026-12-07T16:30:00-06:00",
-        "title": "(Cohen) 🥋 Karate Class: Core Curriculum"
-      },
-      {
+        "endISO": "2026-12-07T17:15:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-07T21:00:00-06:00",
-        "location": "Wildfish Theatre, 1703 D, 1 Post Oak Blvd, Houston, TX 77056, USA",
+        "location": "Meyerland Martial Arts & Fitness, 8600 Hillcroft Ave, Houston, TX 77096, USA"
+      },
+      {
+        "title": "(Ellis) 🎭 Wildfish Rehearsals",
         "startISO": "2026-12-07T17:30:00-06:00",
-        "title": "(Ellis) 🎭 Wildfish Rehearsals"
-      },
-      {
+        "endISO": "2026-12-07T21:00:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-07T19:45:00-06:00",
-        "location": "Meyerland Martial Arts & Fitness, 8600 Hillcroft Ave, Houston, TX 77096, USA",
+        "location": "Wildfish Theatre, 1703 D, 1 Post Oak Blvd, Houston, TX 77056, USA"
+      },
+      {
+        "title": "(Chris) 🥋 Karate Class: Core Curriculum (A)",
         "startISO": "2026-12-07T18:45:00-06:00",
-        "title": "(Chris) 🥋 Karate Class: Core Curriculum (A)"
-      },
-      {
+        "endISO": "2026-12-07T19:45:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-07T20:45:00-06:00",
-        "location": "Pilgrim Lutheran Church, 8601 Chimney Rock Rd, Houston, TX 77096, USA",
+        "location": "Meyerland Martial Arts & Fitness, 8600 Hillcroft Ave, Houston, TX 77096, USA"
+      },
+      {
+        "title": "(Gray) 💪✝️ Young Life",
         "startISO": "2026-12-07T19:35:00-06:00",
-        "title": "(Gray) 💪✝️ Young Life"
-      },
-      {
-        "allDay": true,
-        "calendarName": "Family",
-        "endISO": "2026-12-09T00:00:00-06:00",
-        "location": null,
-        "startISO": "2026-12-08T00:00:00-06:00",
-        "title": "🚛 Heavy Trash: Junk"
-      },
-      {
-        "allDay": true,
-        "calendarName": "Family",
-        "endISO": "2026-12-09T00:00:00-06:00",
-        "location": null,
-        "startISO": "2026-12-08T00:00:00-06:00",
-        "title": "🧽 Clean the Dishwasher Filter"
-      },
-      {
+        "endISO": "2026-12-07T20:45:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-08T15:20:00-06:00",
-        "location": "Video (SimplePractice)",
+        "location": "Pilgrim Lutheran Church, 8601 Chimney Rock Rd, Houston, TX 77096, USA"
+      },
+      {
+        "title": "🚛 Heavy Trash: Junk",
+        "startISO": "2026-12-08T00:00:00-06:00",
+        "endISO": "2026-12-09T00:00:00-06:00",
+        "allDay": true,
+        "calendarName": "Family",
+        "location": null
+      },
+      {
+        "title": "🧽 Clean the Dishwasher Filter",
+        "startISO": "2026-12-08T00:00:00-06:00",
+        "endISO": "2026-12-09T00:00:00-06:00",
+        "allDay": true,
+        "calendarName": "Family",
+        "location": null
+      },
+      {
+        "title": "(Chris) ❤️ Therapy with Karina Garcia (Video)",
         "startISO": "2026-12-08T14:30:00-06:00",
-        "title": "(Chris) ❤️ Therapy with Karina Garcia (Video)"
-      },
-      {
+        "endISO": "2026-12-08T15:20:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-08T17:30:00-06:00",
-        "location": "Meyerland PVA Middle School, gym",
-        "startISO": "2026-12-08T17:00:00-06:00",
-        "title": "(Ellis) 🥋 Belt Ceremony Call Time"
+        "location": "Video (SimplePractice)"
       },
       {
+        "title": "(Ellis) 🥋 Belt Ceremony Call Time",
+        "startISO": "2026-12-08T17:00:00-06:00",
+        "endISO": "2026-12-08T17:30:00-06:00",
+        "allDay": false,
+        "calendarName": "Family",
+        "location": "Meyerland PVA Middle School, gym"
+      },
+      {
+        "title": "(Ellis) 🥋 Kickstart Kids Belt Ceremony",
+        "startISO": "2026-12-08T17:30:00-06:00",
+        "endISO": "2026-12-08T18:30:00-06:00",
         "allDay": false,
         "calendarName": "Hokanson Kids Events",
-        "endISO": "2026-12-08T18:30:00-06:00",
-        "location": "Meyerland PVA Middle School, gym",
-        "startISO": "2026-12-08T17:30:00-06:00",
-        "title": "(Ellis) 🥋 Kickstart Kids Belt Ceremony"
+        "location": "Meyerland PVA Middle School, gym"
       },
       {
-        "allDay": false,
-        "calendarName": "Family",
-        "endISO": "2026-12-08T21:00:00-06:00",
-        "location": null,
+        "title": "(Chris) 🏘 MSN Monthly Board Meeting",
         "startISO": "2026-12-08T19:00:00-06:00",
-        "title": "(Chris) 🏘 MSN Monthly Board Meeting"
-      },
-      {
+        "endISO": "2026-12-08T21:00:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-09T15:40:00-06:00",
-        "location": null,
+        "location": null
+      },
+      {
+        "title": "Leslie filling",
         "startISO": "2026-12-09T14:40:00-06:00",
-        "title": "Leslie filling"
-      },
-      {
+        "endISO": "2026-12-09T15:40:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-09T17:30:00-06:00",
-        "location": "Meyerland Martial Arts & Fitness, 8600 Hillcroft Ave, Houston, TX 77096, USA",
+        "location": null
+      },
+      {
+        "title": "(Cohen) 🥋 Karate Class: Sparring",
         "startISO": "2026-12-09T16:30:00-06:00",
-        "title": "(Cohen) 🥋 Karate Class: Sparring"
-      },
-      {
+        "endISO": "2026-12-09T17:30:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-10T15:00:00-06:00",
-        "location": null,
+        "location": "Meyerland Martial Arts & Fitness, 8600 Hillcroft Ave, Houston, TX 77096, USA"
+      },
+      {
+        "title": "🧹 House Cleaners",
         "startISO": "2026-12-10T13:00:00-06:00",
-        "title": "🧹 House Cleaners"
-      },
-      {
+        "endISO": "2026-12-10T15:00:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-10T19:45:00-06:00",
-        "location": "Meyerland Martial Arts, 8600 Hillcroft Ave, Houston, TX 77096, USA",
+        "location": null
+      },
+      {
+        "title": "(Chris) 🥋 Karate Class: Sparring (B)",
         "startISO": "2026-12-10T18:45:00-06:00",
-        "title": "(Chris) 🥋 Karate Class: Sparring (B)"
-      },
-      {
+        "endISO": "2026-12-10T19:45:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-11T18:30:00-06:00",
-        "location": "Episcopal High School - Houston/Bellaire, 4650 Bissonnet St, Bellaire, TX 77401, USA",
+        "location": "Meyerland Martial Arts, 8600 Hillcroft Ave, Houston, TX 77096, USA"
+      },
+      {
+        "title": "gray bhs soccer game",
         "startISO": "2026-12-11T17:00:00-06:00",
-        "title": "gray bhs soccer game"
-      },
-      {
+        "endISO": "2026-12-11T18:30:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-12T09:15:00-06:00",
-        "location": "Meyerland Martial Arts, 8600 Hillcroft Ave, Houston, TX 77096, USA",
+        "location": "Episcopal High School - Houston/Bellaire, 4650 Bissonnet St, Bellaire, TX 77401, USA"
+      },
+      {
+        "title": "(Cohen) 🥋 Karate Class: Weapons",
         "startISO": "2026-12-12T08:30:00-06:00",
-        "title": "(Cohen) 🥋 Karate Class: Weapons"
-      },
-      {
+        "endISO": "2026-12-12T09:15:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-12T10:15:00-06:00",
-        "location": "Meyerland Martial Arts, 8600 Hillcroft Ave, Houston, TX 77096, USA",
+        "location": "Meyerland Martial Arts, 8600 Hillcroft Ave, Houston, TX 77096, USA"
+      },
+      {
+        "title": "(Chris) 🥋 Karate Class: Weapons (C)",
         "startISO": "2026-12-12T09:15:00-06:00",
-        "title": "(Chris) 🥋 Karate Class: Weapons (C)"
-      },
-      {
+        "endISO": "2026-12-12T10:15:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-12T13:00:00-06:00",
-        "location": null,
+        "location": "Meyerland Martial Arts, 8600 Hillcroft Ave, Houston, TX 77096, USA"
+      },
+      {
+        "title": "(Ellis) 🎻 Cello Lesson w/ Larissa",
         "startISO": "2026-12-12T12:30:00-06:00",
-        "title": "(Ellis) 🎻 Cello Lesson w/ Larissa"
-      },
-      {
+        "endISO": "2026-12-12T13:00:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-13T15:00:00-06:00",
-        "location": null,
+        "location": null
+      },
+      {
+        "title": "(Ellis) 🎭 JTF Rehearsal",
         "startISO": "2026-12-13T12:00:00-06:00",
-        "title": "(Ellis) 🎭 JTF Rehearsal"
-      },
-      {
+        "endISO": "2026-12-13T15:00:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-14T08:30:00-06:00",
-        "location": "Meyerland Performing & Visual Arts Middle School\n10410 Manhattan Dr, Houston, TX 77096, United States",
+        "location": null
+      },
+      {
+        "title": "MG: tk E & Cameron to school ",
         "startISO": "2026-12-14T08:00:00-06:00",
-        "title": "MG: tk E & Cameron to school "
-      },
-      {
+        "endISO": "2026-12-14T08:30:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-14T17:15:00-06:00",
-        "location": "Meyerland Martial Arts & Fitness, 8600 Hillcroft Ave, Houston, TX 77096, USA",
+        "location": "Meyerland Performing & Visual Arts Middle School\n10410 Manhattan Dr, Houston, TX 77096, United States"
+      },
+      {
+        "title": "(Cohen) 🥋 Karate Class: Core Curriculum",
         "startISO": "2026-12-14T16:30:00-06:00",
-        "title": "(Cohen) 🥋 Karate Class: Core Curriculum"
-      },
-      {
+        "endISO": "2026-12-14T17:15:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-14T21:00:00-06:00",
-        "location": "Wildfish Theatre, 1703 D, 1 Post Oak Blvd, Houston, TX 77056, USA",
+        "location": "Meyerland Martial Arts & Fitness, 8600 Hillcroft Ave, Houston, TX 77096, USA"
+      },
+      {
+        "title": "(Ellis) 🎭 Wildfish Rehearsals",
         "startISO": "2026-12-14T17:30:00-06:00",
-        "title": "(Ellis) 🎭 Wildfish Rehearsals"
-      },
-      {
+        "endISO": "2026-12-14T21:00:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-14T19:45:00-06:00",
-        "location": "Meyerland Martial Arts & Fitness, 8600 Hillcroft Ave, Houston, TX 77096, USA",
+        "location": "Wildfish Theatre, 1703 D, 1 Post Oak Blvd, Houston, TX 77056, USA"
+      },
+      {
+        "title": "(Chris) 🥋 Karate Class: Core Curriculum (A)",
         "startISO": "2026-12-14T18:45:00-06:00",
-        "title": "(Chris) 🥋 Karate Class: Core Curriculum (A)"
-      },
-      {
+        "endISO": "2026-12-14T19:45:00-06:00",
         "allDay": false,
         "calendarName": "Family",
-        "endISO": "2026-12-14T20:45:00-06:00",
-        "location": "Pilgrim Lutheran Church, 8601 Chimney Rock Rd, Houston, TX 77096, USA",
+        "location": "Meyerland Martial Arts & Fitness, 8600 Hillcroft Ave, Houston, TX 77096, USA"
+      },
+      {
+        "title": "(Gray) 💪✝️ Young Life",
         "startISO": "2026-12-14T19:35:00-06:00",
-        "title": "(Gray) 💪✝️ Young Life"
+        "endISO": "2026-12-14T20:45:00-06:00",
+        "allDay": false,
+        "calendarName": "Family",
+        "location": "Pilgrim Lutheran Church, 8601 Chimney Rock Rd, Houston, TX 77096, USA"
       }
     ]
   },
-  "agendaUpdatedAt": "2026-12-07T17:50:23.929Z",
+  "agendaUpdatedAt": "2026-12-07T18:50:26.101Z",
   "lock": {
     "battery": 20,
     "device": "Back Door Lock",
-    "lock": "locked",
-    "observedAt": "2026-12-07T17:49:58+00:00"
+    "lock": "unlocked",
+    "observedAt": "2026-12-07T18:50:00+00:00"
   },
-  "lockUpdatedAt": "2026-12-07T17:50:23.929Z",
+  "lockUpdatedAt": "2026-12-07T18:50:26.101Z",
   "nowPlaying": {
     "album": null,
     "albumArtUrl": null,
-    "artist": "Caedmon's Call",
-    "device": "iPhone",
-    "durationMs": 324000,
-    "isPaused": false,
+    "artist": "Fall Out Boy",
+    "device": null,
+    "durationMs": 216000,
+    "isPaused": true,
     "playing": true,
-    "progressMs": 0,
-    "track": "Dance"
+    "progressMs": 91930,
+    "track": "Saturday"
   },
-  "nowPlayingUpdatedAt": "2026-12-07T17:50:23.929Z",
-  "serverNowISO": "2026-12-07T17:50:25.896Z",
+  "nowPlayingUpdatedAt": "2026-12-07T18:50:26.101Z",
+  "serverNowISO": "2026-12-07T18:50:29.353Z",
   "station": {
-    "feelsLikeF": 60.8,
-    "humidityPct": 55,
+    "feelsLikeF": 60.3,
+    "humidityPct": 57,
     "lightningLastHour": 0,
-    "observedAtISO": "2026-12-07T17:49:50+00:00",
+    "observedAtISO": "2026-12-07T18:49:49+00:00",
     "precipTodayIn": 0,
-    "pressureMb": 1022.5,
+    "pressureMb": 1021.6,
     "stationName": "Valkeith Red Chairs",
-    "tempF": 60.8,
-    "uv": 1.78,
-    "windAvgMph": 3.58,
-    "windGustMph": 5.82
+    "tempF": 60.3,
+    "uv": 3.74,
+    "windAvgMph": 1.79,
+    "windGustMph": 3.8
   },
-  "stationUpdatedAt": "2026-12-07T17:50:23.929Z",
+  "stationUpdatedAt": "2026-12-07T18:50:26.101Z",
   "thermostat": {
     "humidityPct": 55,
     "mode": "Cool",
@@ -248,10 +248,10 @@
   },
   "thermostatUpdatedAt": "2026-11-28T00:05:40.500Z",
   "watering": {
-    "observedAt": "2026-12-07T11:50:11.399243-06:00",
+    "observedAt": "2026-12-07T12:50:00-06:00",
     "running": []
   },
-  "wateringUpdatedAt": "2026-12-07T17:50:23.929Z",
+  "wateringUpdatedAt": "2026-12-07T18:50:26.101Z",
   "weather": {
     "code": 0,
     "days": [
