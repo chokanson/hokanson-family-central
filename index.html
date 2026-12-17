@@ -351,6 +351,9 @@ function esc(s) {
   });
 }
 function pad2(n) { return (n < 10 ? '0' : '') + n; }
+/* One widget throwing must never blank the whole board (Dec 17, 2026:
+   a bad variable in the screensaver call killed init before data loaded). */
+function safe(fn) { try { fn(); } catch (e) { if (window.console) console.error(e); } }
 function fmtTemp(v) {
   if (v == null || isNaN(v)) return '—';
   var r = Math.round(v * 10) / 10;
@@ -597,7 +600,7 @@ function tickClock() {
   } else if (dark) {
     applyAccent(); /* picks up the new day's accent at midnight */
   }
-  applyOrbitAndSaver(nowParts(), hour, minute, ap, dateStr);
+  safe(function () { applyOrbitAndSaver(nowParts(), hour, minute, ap, dateStr); });
 }
 
 /* ---------- Anti-burn-in: pixel-shift orbit + overnight screensaver ------ */
@@ -1013,15 +1016,15 @@ function renderCarousel() {
 var lastData = null;
 function renderAll(data) {
   lastData = data;
-  renderStation(data.station);
-  renderThermostat(data.thermostat);
-  renderLock(data.lock);
-  renderWatering(data.watering);
-  renderNowPlaying(data.nowPlaying);
-  renderAgenda(data.agenda);
-  renderForecast(data.weather);
-  renderSemesterAndCountdowns();
-  renderCarousel();
+  safe(function () { renderStation(data.station); });
+  safe(function () { renderThermostat(data.thermostat); });
+  safe(function () { renderLock(data.lock); });
+  safe(function () { renderWatering(data.watering); });
+  safe(function () { renderNowPlaying(data.nowPlaying); });
+  safe(function () { renderAgenda(data.agenda); });
+  safe(function () { renderForecast(data.weather); });
+  safe(renderSemesterAndCountdowns);
+  safe(renderCarousel);
 }
 function dataAgeMs() {
   if (!lastData) return Infinity;
@@ -1052,15 +1055,15 @@ function loadData() {
     .catch(function () { checkStale(); });
 }
 
-tickClock();
-setInterval(tickClock, 1000);
-renderSemesterAndCountdowns();
-renderCarousel();
-loadData();
-setInterval(loadData, 120000);
-setInterval(checkStale, 30000);
-setInterval(renderSemesterAndCountdowns, 60000);
-setInterval(renderCarousel, 1000);
+safe(tickClock);
+setInterval(function () { safe(tickClock); }, 1000);
+safe(renderSemesterAndCountdowns);
+safe(renderCarousel);
+safe(loadData);
+setInterval(function () { safe(loadData); }, 120000);
+setInterval(function () { safe(checkStale); }, 30000);
+setInterval(function () { safe(renderSemesterAndCountdowns); }, 60000);
+setInterval(function () { safe(renderCarousel); }, 1000);
 </script>
 </body>
 </html>
