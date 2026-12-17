@@ -597,7 +597,7 @@ function tickClock() {
   } else if (dark) {
     applyAccent(); /* picks up the new day's accent at midnight */
   }
-  applyOrbitAndSaver(p, hour, minute, ap, dateStr);
+  applyOrbitAndSaver(nowParts(), hour, minute, ap, dateStr);
 }
 
 /* ---------- Anti-burn-in: pixel-shift orbit + overnight screensaver ------ */
