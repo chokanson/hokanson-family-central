@@ -99,14 +99,14 @@
       }
     ]
   },
-  "agendaUpdatedAt": "2026-12-18T23:20:38.062Z",
+  "agendaUpdatedAt": "2026-12-18T23:35:31.807Z",
   "lock": {
     "battery": 100,
     "device": "Back Door Lock",
     "lock": "unlocked",
-    "observedAt": "2026-12-18T23:20:08+00:00"
+    "observedAt": "2026-12-18T23:35:00+00:00"
   },
-  "lockUpdatedAt": "2026-12-18T23:20:38.062Z",
+  "lockUpdatedAt": "2026-12-18T23:35:31.807Z",
   "nowPlaying": {
     "album": null,
     "albumArtUrl": null,
@@ -118,22 +118,22 @@
     "progressMs": 128589,
     "track": "Warpaint"
   },
-  "nowPlayingUpdatedAt": "2026-12-18T23:20:38.062Z",
-  "serverNowISO": "2026-12-18T23:20:41.986Z",
+  "nowPlayingUpdatedAt": "2026-12-18T23:35:31.807Z",
+  "serverNowISO": "2026-12-18T23:35:33.872Z",
   "station": {
-    "feelsLikeF": 60.4,
-    "humidityPct": 67,
+    "feelsLikeF": 59,
+    "humidityPct": 70,
     "lightningLastHour": 0,
-    "observedAtISO": "2026-12-18T23:19:39Z",
+    "observedAtISO": "2026-12-18T17:34:39-06:00",
     "precipTodayIn": 0,
-    "pressureMb": 1015.9,
+    "pressureMb": 1016.3,
     "stationName": "Valkeith Red Chairs",
-    "tempF": 60.4,
-    "uv": 0.02,
-    "windAvgMph": 0.45,
-    "windGustMph": 2.01
+    "tempF": 59,
+    "uv": 0,
+    "windAvgMph": 1.79,
+    "windGustMph": 2.46
   },
-  "stationUpdatedAt": "2026-12-18T23:20:38.062Z",
+  "stationUpdatedAt": "2026-12-18T23:35:31.807Z",
   "thermostat": {
     "humidityPct": 55,
     "mode": "Cool",
@@ -144,10 +144,10 @@
   },
   "thermostatUpdatedAt": "2026-11-28T00:05:40.500Z",
   "watering": {
-    "observedAt": "2026-12-18T17:20:25.648433-06:00",
+    "observedAt": "2026-12-18T17:35:19-06:00",
     "running": []
   },
-  "wateringUpdatedAt": "2026-12-18T23:20:38.062Z",
+  "wateringUpdatedAt": "2026-12-18T23:35:31.807Z",
   "weather": {
     "code": 3,
     "days": [
@@ -164,7 +164,7 @@
         "code": 3,
         "date": "2026-12-19",
         "high": 65,
-        "low": 42,
+        "low": 43,
         "precipProb": 0,
         "sunrise": "2026-12-19T07:11",
         "sunset": "2026-12-19T17:26"
@@ -172,16 +172,16 @@
       {
         "code": 80,
         "date": "2026-12-20",
-        "high": 62,
+        "high": 61,
         "low": 44,
         "precipProb": 47,
         "sunrise": "2026-12-20T07:12",
         "sunset": "2026-12-20T17:26"
       },
       {
-        "code": 51,
+        "code": 55,
         "date": "2026-12-21",
-        "high": 69,
+        "high": 65,
         "low": 60,
         "precipProb": 47,
         "sunrise": "2026-12-21T07:12",
@@ -189,10 +189,10 @@
       }
     ],
     "feelsLike": 59,
-    "humidity": 56,
+    "humidity": 58,
     "temp": 62,
-    "windMph": 5
+    "windMph": 4
   },
   "weatherStale": false,
-  "weatherUpdatedAt": "2026-12-18T23:05:44.821Z"
+  "weatherUpdatedAt": "2026-12-18T23:35:33.475Z"
 }
