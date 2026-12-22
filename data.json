@@ -75,14 +75,14 @@
       }
     ]
   },
-  "agendaUpdatedAt": "2026-12-22T23:35:22.007Z",
+  "agendaUpdatedAt": "2026-12-22T23:50:27.501Z",
   "lock": {
     "battery": 100,
     "device": "Back Door Lock",
     "lock": "unlocked",
-    "observedAt": "2026-12-22T23:34:58+00:00"
+    "observedAt": "2026-12-22T23:50:03+00:00"
   },
-  "lockUpdatedAt": "2026-12-22T23:35:22.007Z",
+  "lockUpdatedAt": "2026-12-22T23:50:27.501Z",
   "lunch": {
     "date": "2027-01-04",
     "dayLabel": "Mon, Jan 4",
@@ -115,7 +115,7 @@
     ],
     "updatedAt": "2026-12-22T18:36:31.431766+00:00"
   },
-  "lunchUpdatedAt": "2026-12-22T23:35:22.007Z",
+  "lunchUpdatedAt": "2026-12-22T23:50:27.501Z",
   "nowPlaying": {
     "album": null,
     "albumArtUrl": null,
@@ -127,22 +127,22 @@
     "progressMs": 31054,
     "track": "2600"
   },
-  "nowPlayingUpdatedAt": "2026-12-22T23:35:22.007Z",
-  "serverNowISO": "2026-12-22T23:35:23.552Z",
+  "nowPlayingUpdatedAt": "2026-12-22T23:50:27.501Z",
+  "serverNowISO": "2026-12-22T23:50:30.894Z",
   "station": {
     "feelsLikeF": 70.9,
     "humidityPct": 99,
     "lightningLastHour": 0,
-    "observedAtISO": "2026-12-22T23:34:09+00:00",
-    "precipTodayIn": 0.63,
-    "pressureMb": 997.7,
+    "observedAtISO": "2026-12-22T23:49:09+00:00",
+    "precipTodayIn": 0.629,
+    "pressureMb": 997.8,
     "stationName": "Valkeith Red Chairs",
     "tempF": 70.9,
     "uv": 0,
-    "windAvgMph": 0.45,
-    "windGustMph": 2.01
+    "windAvgMph": 0.67,
+    "windGustMph": 3.13
   },
-  "stationUpdatedAt": "2026-12-22T23:35:22.007Z",
+  "stationUpdatedAt": "2026-12-22T23:50:27.501Z",
   "thermostat": {
     "humidityPct": 55,
     "mode": "Cool",
@@ -153,10 +153,10 @@
   },
   "thermostatUpdatedAt": "2026-11-28T00:05:40.500Z",
   "watering": {
-    "observedAt": "2026-12-22T17:35:12-06:00",
+    "observedAt": "2026-12-22T17:50:19.279069-06:00",
     "running": []
   },
-  "wateringUpdatedAt": "2026-12-22T23:35:22.007Z",
+  "wateringUpdatedAt": "2026-12-22T23:50:27.501Z",
   "weather": {
     "code": 3,
     "days": [
