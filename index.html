@@ -762,9 +762,14 @@ function renderLunch(L) {
   $('row3').classList.toggle('no-lunch', !show);
   if (!show) return;
   $('lunchTitle').textContent = 'Lunch · ' + (lockAlertOn ? L.dayLabel.replace(/^\w+,\s*/, '') : L.dayLabel);
-  $('lunchBody').innerHTML = L.schools.map(function (s) {
+  var rows = L.schools;
+  var allSame = rows.length > 1 && rows.every(function (s) {
+    return s.items.join('|') === rows[0].items.join('|');
+  });
+  if (allSame) rows = [{ name: 'All schools', items: rows[0].items }];
+  $('lunchBody').innerHTML = rows.map(function (s) {
     return '<div class="car-lunch"><span class="car-lunch-school">' + esc(s.name) + '</span> ' +
-      esc(s.items.slice(0, 2).join(' · ')) + '</div>';
+      esc(s.items.slice(0, allSame ? 3 : 2).join(' · ')) + '</div>';
   }).join('');
 }
 
@@ -1211,13 +1216,30 @@ function loadData() {
     .then(function (data) { renderAll(data); checkStale(); })
     .catch(function () { checkStale(); });
 }
+/* Self-refresh: when a new version of this page is published, reload to
+   pick it up (data polls already run every 2 minutes; this rides along).
+   Compares the served ETag / Last-Modified of index.html against the
+   value seen at load, so it fires only on an actual republish. */
+var pageTag = null;
+function checkPageVersion() {
+  fetch('index.html', { cache: 'no-store' })
+    .then(function (r) {
+      var tag = r.headers.get('etag') || r.headers.get('last-modified');
+      if (r.body && r.body.cancel) r.body.cancel();
+      if (!tag) return;
+      if (pageTag === null) { pageTag = tag; return; }
+      if (tag !== pageTag) location.reload();
+    })
+    .catch(function () {});
+}
 
 safe(tickClock);
 setInterval(function () { safe(tickClock); }, 1000);
 safe(renderSemesterAndCountdowns);
 safe(renderCarousel);
 safe(loadData);
-setInterval(function () { safe(loadData); }, 120000);
+safe(checkPageVersion);
+setInterval(function () { safe(loadData); safe(checkPageVersion); }, 120000);
 setInterval(function () { safe(checkStale); }, 30000);
 setInterval(function () { safe(renderSemesterAndCountdowns); }, 60000);
 setInterval(function () { safe(renderCarousel); }, 1000);
