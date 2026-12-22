@@ -955,7 +955,7 @@ function renderSemesterAndCountdowns() {
   }).join('');
 }
 
-/* ---------- Info carousel: Trash, Sun & Moon, Daily Stoic ---------- */
+/* ---------- Info carousel: Sun & Moon, Daily Stoic ---------- */
 var QUOTES = [
   { text: 'We suffer more often in imagination than in reality.', by: 'Seneca' },
   { text: 'It is not that we have a short time to live, but that we waste a great deal of it.', by: 'Seneca' },
@@ -972,26 +972,6 @@ var QUOTES = [
   { text: 'He is a wise man who does not grieve for the things which he has not, but rejoices for those which he has.', by: 'Epictetus' },
   { text: 'It is difficulties that show what men are.', by: 'Epictetus' }
 ];
-function fmtDayLabel(dayN, todayN) {
-  if (dayN === todayN) return 'Today';
-  if (dayN === todayN + 1) return 'Tomorrow';
-  var dt = new Date(dayN * 86400000);
-  var names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  return names[dt.getUTCDay()] + ' ' + months[dt.getUTCMonth()] + ' ' + dt.getUTCDate();
-}
-function nextWeekdayNum(todayN, weekday) {
-  var wd = new Date(todayN * 86400000).getUTCDay();
-  return todayN + ((weekday - wd + 7) % 7);
-}
-function nextHeavyTrashNum(todayN) {
-  /* Maplewood: regular garbage day (Tue) in the second week (8th-14th) of even months. */
-  for (var n = todayN; n < todayN + 220; n++) {
-    var dt = new Date(n * 86400000);
-    if (dt.getUTCDay() === 2 && dt.getUTCDate() >= 8 && dt.getUTCDate() <= 14 && (dt.getUTCMonth() + 1) % 2 === 0) return n;
-  }
-  return todayN;
-}
 function moonPhase(todayN) {
   var synodic = 29.53059;
   var age = ((todayN - dayNum(2000, 1, 6)) % synodic + synodic) % synodic;
@@ -1010,13 +990,6 @@ function fmtSunTime(iso) {
 function carouselPanels(todayKey) {
   var t = keyToDayNum(todayKey);
   var panels = [];
-  var trash = nextWeekdayNum(t, 2);
-  var heavy = nextHeavyTrashNum(t);
-  panels.push({
-    title: 'Trash & Recycling',
-    html: '<div class="car-big">Pickup ' + esc(fmtDayLabel(trash, t)) + '</div>' +
-      '<div class="car-sub">Heavy trash: ' + esc(fmtDayLabel(heavy, t)) + '</div>'
-  });
   if (lastData && lastData.weather && lastData.weather.days && lastData.weather.days[0]) {
     var d0 = lastData.weather.days[0];
     var moon = moonPhase(t);
