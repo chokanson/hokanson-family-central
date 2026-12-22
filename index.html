@@ -189,7 +189,17 @@ body.saver-on #app { visibility: hidden; }
 .np-idle { font-size: 30px; color: var(--muted); font-weight: 550; }
 
 /* Countdowns */
-#countdowns { grid-column: 2 / 4; grid-row: 5; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; padding: 14px 26px; }
+#bottomRow { grid-column: 2 / 4; grid-row: 5; display: flex; gap: 18px; }
+#countdowns { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; padding: 14px 26px; }
+/* Trash pickup (Mon/Tue only) */
+#trash { flex: none; width: 372px; padding: 10px 22px; }
+#trash.hidden { display: none; }
+#trashTitle { display: flex; justify-content: space-between; align-items: baseline; }
+#trashWhen { font-size: 20px; font-weight: 700; color: var(--pacifica); text-transform: uppercase; letter-spacing: 1.2px; }
+.tr-row { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 600; color: var(--muted); margin-top: 4px; line-height: 1.25; }
+.tr-dot { flex: none; width: 15px; height: 15px; border-radius: 50%; border: 3px solid var(--muted); box-sizing: border-box; }
+.tr-row.on { color: var(--ink); }
+.tr-row.on .tr-dot { background: var(--pacifica); border-color: var(--pacifica); }
 .cd { text-align: center; border-left: 2px solid var(--line); }
 .cd:first-child { border-left: none; }
 .cd-num { font-size: 54px; font-weight: 750; line-height: 1; color: var(--ink); }
@@ -331,7 +341,18 @@ body.saver-on #app { visibility: hidden; }
   </section>
   </div>
 
+  <div id="bottomRow">
   <section class="card" id="countdowns"></section>
+  <section class="card hidden" id="trash">
+    <div id="trashTitle">
+      <div class="tile-title" style="margin-bottom:0;">Trash Pickup</div>
+      <div id="trashWhen"></div>
+    </div>
+    <div class="tr-row" id="trTrash"><span class="tr-dot"></span>Trash</div>
+    <div class="tr-row" id="trRecycle"><span class="tr-dot"></span>Recycling</div>
+    <div class="tr-row" id="trHeavy"><span class="tr-dot"></span>Heavy trash</div>
+  </section>
+  </div>
 
   <section class="card" id="forecast">
     <div id="forecastBody"></div>
@@ -600,7 +621,38 @@ function tickClock() {
   } else if (dark) {
     applyAccent(); /* picks up the new day's accent at midnight */
   }
+  renderTrash(nowParts());
   safe(function () { applyOrbitAndSaver(nowParts(), hour, minute, ap, dateStr); });
+}
+
+/* ---------- Trash pickup widget (Mon/Tue only, 5902 Valkeith) ----------
+   Verified against HTX Collects / ReCollect on Dec 22, 2026:
+   garbage every Tuesday; recycling every other Tuesday (anchor Tue Dec 29, 2026);
+   heavy trash the second Tuesday of even-numbered months. */
+var TRASH_ANCHOR_UTC = Date.UTC(2026, 11, 29);
+var lastTrashKey = null;
+function renderTrash(p) {
+  var y = p.y, mo = p.mo, d = p.d;
+  try {
+    var override = new URLSearchParams(location.search).get('trashdate');
+    var om = override && override.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (om) { y = +om[1]; mo = +om[2]; d = +om[3]; }
+  } catch (e) {}
+  var key = y + '-' + mo + '-' + d;
+  if (key === lastTrashKey) return;
+  lastTrashKey = key;
+  var dow = new Date(Date.UTC(y, mo - 1, d)).getUTCDay();
+  var el = $('trash');
+  if (dow !== 1 && dow !== 2) { el.classList.add('hidden'); return; }
+  var tue = new Date(Date.UTC(y, mo - 1, d + (dow === 1 ? 1 : 0)));
+  var tMo = tue.getUTCMonth() + 1, tD = tue.getUTCDate();
+  var recycling = ((tue.getTime() - TRASH_ANCHOR_UTC) / 86400000) % 14 === 0;
+  var heavy = (tMo % 2 === 0) && tD >= 8 && tD <= 14;
+  el.classList.remove('hidden');
+  $('trashWhen').textContent = dow === 1 ? 'Tomorrow' : 'Today';
+  $('trTrash').className = 'tr-row on';
+  $('trRecycle').className = 'tr-row' + (recycling ? ' on' : '');
+  $('trHeavy').className = 'tr-row' + (heavy ? ' on' : '');
 }
 
 /* ---------- Anti-burn-in: pixel-shift orbit + overnight screensaver ------ */
