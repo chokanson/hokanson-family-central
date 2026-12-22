@@ -241,6 +241,8 @@ body.saver-on #app { visibility: hidden; }
 .car-big { font-size: 31px; font-weight: 700; line-height: 1.2; color: var(--ink); }
 .car-sub { font-size: 21px; font-weight: 550; line-height: 1.3; color: var(--muted); margin-top: 5px; }
 .car-quote { font-size: 24px; font-weight: 600; line-height: 1.35; color: var(--ink); font-style: italic; }
+.car-lunch { font-size: 18px; font-weight: 550; line-height: 1.22; color: var(--ink); margin-top: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.car-lunch-school { font-weight: 750; color: var(--pacifica); }
 #carDots { display: flex; gap: 7px; margin-top: 8px; }
 #carDots span { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
 #carDots span.on { background: var(--pacifica); }
@@ -1092,6 +1094,16 @@ function carouselPanels(todayKey) {
   }
   var p = nowParts();
   var doy = dayNum(p.y, p.mo, p.d) - dayNum(p.y, 1, 1);
+  if (lastData && lastData.lunch && lastData.lunch.schools && lastData.lunch.schools.length) {
+    var L = lastData.lunch;
+    panels.push({
+      title: 'Lunch · ' + L.dayLabel,
+      html: L.schools.map(function (s) {
+        return '<div class="car-lunch"><span class="car-lunch-school">' + esc(s.name) + '</span> ' +
+          esc(s.items.slice(0, 2).join(' · ')) + '</div>';
+      }).join('')
+    });
+  }
   var hist = ON_THIS_DAY[todayKey.slice(5)];
   if (hist && hist.length) {
     var he = hist[p.y % hist.length];
