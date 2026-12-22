@@ -52,7 +52,7 @@ body {
   display: grid;
   gap: 18px;
   grid-template-columns: 880px 1fr 1fr;
-  grid-template-rows: 228px 212px 152px 208px 156px;
+  grid-template-rows: 184px 212px 196px 208px 156px;
   transition: filter 1.2s ease, transform 2s ease;
 }
 
@@ -144,11 +144,11 @@ body.saver-on #app { visibility: hidden; }
 
 
 /* Station */
-#station { grid-column: 2; grid-row: 1; padding: 14px 24px; }
+#station { grid-column: 2; grid-row: 1; padding: 10px 24px; }
 .st-top { display: flex; align-items: baseline; gap: 18px; }
 #stTemp { font-size: 46px; font-weight: 700; line-height: 1; white-space: nowrap; }
 #stFeels { font-size: 22px; color: var(--muted); font-weight: 550; white-space: nowrap; }
-.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; margin-top: 10px; }
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; margin-top: 6px; }
 .stat .k { font-size: 15px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
 .stat .v { font-size: 20px; font-weight: 700; }
 
@@ -161,7 +161,13 @@ body.saver-on #app { visibility: hidden; }
 
 /* Thermostat */
 #row3 { grid-column: 2 / 4; grid-row: 3; display: flex; gap: 18px; }
-#thermostat { flex: 1 1 0; min-width: 0; padding: 10px 26px; }
+#thermostat { flex: none; width: 450px; padding: 10px 26px; }
+#row3.no-lunch #thermostat { flex: 1 1 0; width: auto; }
+/* School lunch: fixed tile in row 3 (moved out of the carousel, Dec 22, 2026) */
+#lunch { flex: 1 1 0; min-width: 0; padding: 10px 22px; }
+#lunch.hidden { display: none; }
+#row3.lock-on .car-lunch { -webkit-line-clamp: 1; }
+#row3.lock-on #thermostat { width: 300px; }
 #thTemp { font-size: 44px; font-weight: 700; line-height: 1; }
 #thLine { font-size: 22px; font-weight: 600; color: var(--ink); margin-top: 2px; }
 #thHum { font-size: 20px; color: var(--muted); font-weight: 550; margin-top: 2px; }
@@ -291,12 +297,17 @@ body.saver-on #app { visibility: hidden; }
     </div>
   </section>
 
-  <div id="row3">
+  <div id="row3" class="no-lunch">
   <section class="card" id="thermostat">
     <div class="tile-title">Living Room Thermostat</div>
     <div id="thTemp" class="tnum">--°</div>
     <div id="thLine">—</div>
     <div id="thHum">Humidity —</div>
+  </section>
+
+  <section class="card hidden" id="lunch">
+    <div class="tile-title" id="lunchTitle">Lunch</div>
+    <div id="lunchBody"></div>
   </section>
 
   <section class="card hidden" id="lock">
@@ -736,11 +747,25 @@ function renderThermostat(t) {
   $('thHum').textContent = 'Humidity ' + (t.humidityPct != null ? t.humidityPct + '%' : '—');
 }
 
+var lockAlertOn = false;
 function renderLock(l) {
   /* Alert only: the card appears solely as a low-battery warning (30% or less). */
   var show = !!(l && l.battery != null && l.battery <= 30);
+  lockAlertOn = show;
   $('lock').classList.toggle('hidden', !show);
+  $('row3').classList.toggle('lock-on', show);
   if (show) $('lockBatt').textContent = 'Battery at ' + l.battery + '% — time to replace';
+}
+function renderLunch(L) {
+  var show = !!(L && L.schools && L.schools.length);
+  $('lunch').classList.toggle('hidden', !show);
+  $('row3').classList.toggle('no-lunch', !show);
+  if (!show) return;
+  $('lunchTitle').textContent = 'Lunch · ' + (lockAlertOn ? L.dayLabel.replace(/^\w+,\s*/, '') : L.dayLabel);
+  $('lunchBody').innerHTML = L.schools.map(function (s) {
+    return '<div class="car-lunch"><span class="car-lunch-school">' + esc(s.name) + '</span> ' +
+      esc(s.items.slice(0, 2).join(' · ')) + '</div>';
+  }).join('');
 }
 
 function renderWatering(w) {
@@ -1094,16 +1119,6 @@ function carouselPanels(todayKey) {
   }
   var p = nowParts();
   var doy = dayNum(p.y, p.mo, p.d) - dayNum(p.y, 1, 1);
-  if (lastData && lastData.lunch && lastData.lunch.schools && lastData.lunch.schools.length) {
-    var L = lastData.lunch;
-    panels.push({
-      title: 'Lunch · ' + L.dayLabel,
-      html: L.schools.map(function (s) {
-        return '<div class="car-lunch"><span class="car-lunch-school">' + esc(s.name) + '</span> ' +
-          esc(s.items.slice(0, 2).join(' · ')) + '</div>';
-      }).join('')
-    });
-  }
   var hist = ON_THIS_DAY[todayKey.slice(5)];
   if (hist && hist.length) {
     var he = hist[p.y % hist.length];
@@ -1160,6 +1175,7 @@ function renderAll(data) {
   safe(function () { renderStation(data.station); });
   safe(function () { renderThermostat(data.thermostat); });
   safe(function () { renderLock(data.lock); });
+  safe(function () { renderLunch(data.lunch); });
   safe(function () { renderWatering(data.watering); });
   safe(function () { renderNowPlaying(data.nowPlaying); });
   safe(function () { renderAgenda(data.agenda); });
