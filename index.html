@@ -153,16 +153,15 @@ body.saver-on #app { visibility: hidden; }
 .stat .v { font-size: 20px; font-weight: 700; }
 
 /* Lock */
-#lock { grid-column: 3; grid-row: 3; padding: 10px 26px; }
-#lockState { font-size: 42px; font-weight: 750; line-height: 1.05; }
-#lockState.locked { color: var(--ink); }
-#lockState.unlocked { color: var(--warn); }
-#lock.lock-warn { border-color: var(--warn); border-width: 3px; }
-#lockBatt { font-size: 21px; font-weight: 600; color: var(--muted); margin-top: 3px; }
-#lockDev { font-size: 20px; color: var(--muted); font-weight: 550; }
+/* Back door lock: low-battery alert only, shown when battery is 30% or less */
+#lock { flex: none; width: 330px; padding: 10px 22px; border-color: var(--warn); border-width: 3px; }
+#lock.hidden { display: none; }
+#lockAlert { font-size: 36px; font-weight: 750; line-height: 1.1; color: var(--warn); margin-top: 4px; }
+#lockBatt { font-size: 23px; font-weight: 600; color: var(--muted); margin-top: 4px; }
 
 /* Thermostat */
-#thermostat { grid-column: 2; grid-row: 3; padding: 10px 26px; }
+#row3 { grid-column: 2 / 4; grid-row: 3; display: flex; gap: 18px; }
+#thermostat { flex: 1 1 0; min-width: 0; padding: 10px 26px; }
 #thTemp { font-size: 44px; font-weight: 700; line-height: 1; }
 #thLine { font-size: 22px; font-weight: 600; color: var(--ink); margin-top: 2px; }
 #thHum { font-size: 20px; color: var(--muted); font-weight: 550; margin-top: 2px; }
@@ -290,6 +289,7 @@ body.saver-on #app { visibility: hidden; }
     </div>
   </section>
 
+  <div id="row3">
   <section class="card" id="thermostat">
     <div class="tile-title">Living Room Thermostat</div>
     <div id="thTemp" class="tnum">--°</div>
@@ -297,12 +297,12 @@ body.saver-on #app { visibility: hidden; }
     <div id="thHum">Humidity —</div>
   </section>
 
-  <section class="card" id="lock">
+  <section class="card hidden" id="lock">
     <div class="tile-title">Back Door Lock</div>
-    <div id="lockState">—</div>
-    <div id="lockBatt" class="tnum">Battery —</div>
-    <div id="lockDev"></div>
+    <div id="lockAlert">Low battery</div>
+    <div id="lockBatt" class="tnum"></div>
   </section>
+  </div>
 
   <div id="midRow">
   <section class="card" id="nowPlaying">
@@ -735,14 +735,10 @@ function renderThermostat(t) {
 }
 
 function renderLock(l) {
-  if (!l) return;
-  var unlocked = String(l.lock).toLowerCase() !== 'locked';
-  var el = $('lockState');
-  el.textContent = unlocked ? 'Unlocked' : 'Locked';
-  el.className = unlocked ? 'unlocked' : 'locked';
-  $('lock').classList.toggle('lock-warn', unlocked);
-  $('lockBatt').textContent = 'Battery ' + (l.battery != null ? l.battery + '%' : '—');
-  $('lockDev').textContent = l.device || '';
+  /* Alert only: the card appears solely as a low-battery warning (30% or less). */
+  var show = !!(l && l.battery != null && l.battery <= 30);
+  $('lock').classList.toggle('hidden', !show);
+  if (show) $('lockBatt').textContent = 'Battery at ' + l.battery + '% — time to replace';
 }
 
 function renderWatering(w) {
@@ -955,7 +951,7 @@ function renderSemesterAndCountdowns() {
   }).join('');
 }
 
-/* ---------- Info carousel: Sun & Moon, Daily Stoic ---------- */
+/* ---------- Info carousel: Sun & Moon, On This Day, Dad Joke, Daily Stoic ---------- */
 var QUOTES = [
   { text: 'We suffer more often in imagination than in reality.', by: 'Seneca' },
   { text: 'It is not that we have a short time to live, but that we waste a great deal of it.', by: 'Seneca' },
@@ -987,6 +983,101 @@ function fmtSunTime(iso) {
   var h12 = hh % 12; if (h12 === 0) h12 = 12;
   return h12 + ':' + mm + ' ' + ap;
 }
+var DAD_JOKES = [
+  "Why did the scarecrow win an award? Because he was outstanding in his field.",
+  "I only know 25 letters of the alphabet. I don't know y.",
+  "Why don't skeletons fight each other? They don't have the guts.",
+  "What do you call a fish without eyes? A fsh.",
+  "Why did the coffee file a police report? It got mugged.",
+  "How does a penguin build its house? Igloos it together.",
+  "What do you call cheese that isn't yours? Nacho cheese.",
+  "Why did the math book look so sad? It had too many problems.",
+  "What do you call a factory that makes okay products? A satisfactory.",
+  "Why did the bicycle fall over? It was two-tired.",
+  "What did the ocean say to the beach? Nothing, it just waved.",
+  "Why don't scientists trust atoms? Because they make up everything.",
+  "How do you make a tissue dance? Put a little boogie in it.",
+  "What do you call a can opener that doesn't work? A can't opener.",
+  "Why did the golfer bring two pairs of pants? In case he got a hole in one.",
+  "What did one wall say to the other? I'll meet you at the corner.",
+  "Why did the cookie go to the doctor? Because it felt crumby.",
+  "How does the moon cut his hair? Eclipse it.",
+  "What do you call a sleeping bull? A bulldozer.",
+  "Why did the tomato blush? Because it saw the salad dressing.",
+  "What do you call a bear with no teeth? A gummy bear.",
+  "Why did the stadium get so hot? Because all the fans left.",
+  "What did the zero say to the eight? Nice belt.",
+  "Why do cows have hooves instead of feet? Because they lactose.",
+  "How do you organize a space party? You planet.",
+  "Why did the astronaut break up with his girlfriend? He needed space.",
+  "What do you call a dog that does magic tricks? A Labracadabrador.",
+  "Why did the picture go to jail? It was framed.",
+  "What do you call an alligator in a vest? An investigator.",
+  "Why don't eggs tell jokes? They'd crack each other up.",
+  "What did the buffalo say when his son left for college? Bison.",
+  "Why did the man name his dogs Rolex and Timex? They were watch dogs.",
+  "How do snails fight? They slug it out.",
+  "What room has no doors? A mushroom."
+];
+/* Starter set, weighted to the family's topics (Chris, Dec 22, 2026):
+   Civil Rights, Women's Rights, Texas, Houston sports, Space/NASA, literary. */
+var ON_THIS_DAY = {
+  "01-01": [{ y: 1863, topic: "Civil Rights", text: "The Emancipation Proclamation takes effect, freeing enslaved people in the rebelling states." }],
+  "01-10": [{ y: 1901, topic: "Texas History", text: "The Spindletop gusher blows in near Beaumont, launching the Texas oil boom." }],
+  "01-15": [{ y: 1929, topic: "Civil Rights", text: "Martin Luther King Jr. is born in Atlanta." }],
+  "01-19": [{ y: 1809, topic: "Literary History", text: "Edgar Allan Poe is born in Boston." }],
+  "01-28": [{ y: 1986, topic: "Space / NASA", text: "The space shuttle Challenger breaks apart shortly after launch." }],
+  "02-01": [
+    { y: 1960, topic: "Civil Rights", text: "Four students begin the Greensboro lunch counter sit-ins." },
+    { y: 2003, topic: "Space / NASA", text: "The space shuttle Columbia breaks up over Texas during reentry." }
+  ],
+  "02-07": [{ y: 1812, topic: "Literary History", text: "Charles Dickens is born in Portsmouth, England." }],
+  "02-12": [{ y: 1909, topic: "Civil Rights", text: "The NAACP is founded in New York." }],
+  "02-20": [{ y: 1962, topic: "Space / NASA", text: "John Glenn becomes the first American to orbit the Earth." }],
+  "02-21": [{ y: 1965, topic: "Civil Rights", text: "Malcolm X is assassinated in New York City." }],
+  "03-02": [{ y: 1836, topic: "Texas History", text: "Texas declares its independence from Mexico." }],
+  "03-06": [{ y: 1836, topic: "Texas History", text: "The Alamo falls after a 13-day siege." }],
+  "03-07": [{ y: 1965, topic: "Civil Rights", text: "Bloody Sunday: marchers are attacked on the Edmund Pettus Bridge in Selma." }],
+  "03-18": [{ y: 1965, topic: "Space", text: "Alexei Leonov performs the first spacewalk." }],
+  "03-25": [{ y: 1911, topic: "Women's Rights", text: "The Triangle Shirtwaist factory fire kills 146 garment workers in New York." }],
+  "04-04": [{ y: 1968, topic: "Civil Rights", text: "Martin Luther King Jr. is assassinated in Memphis." }],
+  "04-12": [{ y: 1961, topic: "Space", text: "Yuri Gagarin becomes the first human in space." }],
+  "04-13": [{ y: 1970, topic: "Space / NASA", text: "An oxygen tank explodes aboard Apollo 13, and Houston talks the crew home." }],
+  "04-21": [{ y: 1836, topic: "Texas History", text: "The Texian army wins independence at the Battle of San Jacinto." }],
+  "04-23": [{ y: 1616, topic: "Literary History", text: "William Shakespeare dies in Stratford-upon-Avon." }],
+  "05-04": [{ y: 1961, topic: "Civil Rights", text: "The first Freedom Riders set out from Washington, D.C." }],
+  "05-05": [{ y: 1961, topic: "Space / NASA", text: "Alan Shepard becomes the first American in space." }],
+  "05-17": [{ y: 1954, topic: "Civil Rights", text: "The Supreme Court rules school segregation unconstitutional in Brown v. Board of Education." }],
+  "05-25": [{ y: 1961, topic: "Space / NASA", text: "President Kennedy pledges to land a man on the Moon before the decade is out." }],
+  "06-04": [{ y: 1919, topic: "Women's Rights", text: "Congress passes the 19th Amendment, sending women's suffrage to the states." }],
+  "06-08": [{ y: 1949, topic: "Literary History", text: "George Orwell's novel 1984 is published." }],
+  "06-12": [{ y: 1967, topic: "Civil Rights", text: "The Supreme Court strikes down bans on interracial marriage in Loving v. Virginia." }],
+  "06-14": [{ y: 1995, topic: "Houston Sports", text: "The Rockets sweep Orlando to win their second straight NBA championship." }],
+  "06-19": [{ y: 1865, topic: "Texas History", text: "Juneteenth: enslaved people in Galveston learn that they are free." }],
+  "06-22": [{ y: 1994, topic: "Houston Sports", text: "The Rockets beat the Knicks in Game 7 for Houston's first NBA championship." }],
+  "06-23": [{ y: 1972, topic: "Women's Rights", text: "Title IX is signed into law, transforming girls' and women's sports." }],
+  "07-02": [{ y: 1964, topic: "Civil Rights", text: "President Johnson signs the Civil Rights Act." }],
+  "07-11": [{ y: 1960, topic: "Literary History", text: "Harper Lee's To Kill a Mockingbird is published." }],
+  "07-16": [{ y: 1969, topic: "Space / NASA", text: "Apollo 11 lifts off for the Moon." }],
+  "07-19": [{ y: 1848, topic: "Women's Rights", text: "The first women's rights convention opens in Seneca Falls, New York." }],
+  "07-20": [{ y: 1969, topic: "Space / NASA", text: "Apollo 11 lands on the Moon. The first word spoken from the surface: Houston." }],
+  "08-06": [{ y: 1965, topic: "Civil Rights", text: "President Johnson signs the Voting Rights Act." }],
+  "08-18": [{ y: 1920, topic: "Women's Rights", text: "Tennessee ratifies the 19th Amendment, securing women's right to vote nationwide." }],
+  "08-25": [{ y: 2017, topic: "Texas History", text: "Hurricane Harvey makes landfall on the Texas coast." }],
+  "08-28": [{ y: 1963, topic: "Civil Rights", text: "Martin Luther King Jr. delivers his I Have a Dream speech in Washington." }],
+  "09-04": [{ y: 1957, topic: "Civil Rights", text: "The Little Rock Nine are turned away from Central High School." }],
+  "09-15": [{ y: 1963, topic: "Civil Rights", text: "A bomb at Birmingham's 16th Street Baptist Church kills four young girls." }],
+  "10-04": [{ y: 1957, topic: "Space", text: "The Soviet Union launches Sputnik, the first artificial satellite." }],
+  "11-01": [{ y: 2017, topic: "Houston Sports", text: "The Astros beat the Dodgers in Game 7 to win their first World Series." }],
+  "11-05": [{ y: 2022, topic: "Houston Sports", text: "The Astros beat the Phillies to win their second World Series." }],
+  "11-14": [{ y: 1960, topic: "Civil Rights", text: "Six-year-old Ruby Bridges integrates a New Orleans elementary school." }],
+  "11-22": [{ y: 1963, topic: "Texas History", text: "President Kennedy is assassinated in Dallas." }],
+  "11-24": [{ y: 1859, topic: "Literary History", text: "Charles Darwin's On the Origin of Species is published." }],
+  "12-01": [{ y: 1955, topic: "Civil Rights", text: "Rosa Parks refuses to give up her bus seat in Montgomery." }],
+  "12-15": [{ y: 1791, topic: "Civil Rights", text: "The Bill of Rights is ratified." }],
+  "12-22": [{ y: 2010, topic: "Civil Rights", text: "President Obama signs the repeal of Don't Ask, Don't Tell." }],
+  "12-29": [{ y: 1845, topic: "Texas History", text: "Texas joins the Union as the 28th state." }]
+};
 function carouselPanels(todayKey) {
   var t = keyToDayNum(todayKey);
   var panels = [];
@@ -1001,6 +1092,19 @@ function carouselPanels(todayKey) {
   }
   var p = nowParts();
   var doy = dayNum(p.y, p.mo, p.d) - dayNum(p.y, 1, 1);
+  var hist = ON_THIS_DAY[todayKey.slice(5)];
+  if (hist && hist.length) {
+    var he = hist[p.y % hist.length];
+    panels.push({
+      title: 'On This Day',
+      html: '<div class="car-quote">' + esc(he.text) + '</div>' +
+        '<div class="car-sub">' + he.y + ' · ' + esc(he.topic) + '</div>'
+    });
+  }
+  panels.push({
+    title: 'Dad Joke',
+    html: '<div class="car-quote">' + esc(DAD_JOKES[doy % DAD_JOKES.length]) + '</div>'
+  });
   var q = QUOTES[doy % QUOTES.length];
   panels.push({
     title: 'Daily Stoic',
