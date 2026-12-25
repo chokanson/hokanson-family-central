@@ -91,14 +91,14 @@
       }
     ]
   },
-  "agendaUpdatedAt": "2026-12-25T14:05:26.412Z",
+  "agendaUpdatedAt": "2026-12-25T14:20:26.811Z",
   "lock": {
     "battery": 100,
     "device": "Back Door Lock",
     "lock": "locked",
-    "observedAt": "2026-12-25T14:04:57+00:00"
+    "observedAt": "2026-12-25T14:20:03+00:00"
   },
-  "lockUpdatedAt": "2026-12-25T14:05:26.412Z",
+  "lockUpdatedAt": "2026-12-25T14:20:26.811Z",
   "lunch": {
     "date": "2027-01-04",
     "dayLabel": "Mon, Jan 4",
@@ -131,7 +131,7 @@
     ],
     "updatedAt": "2026-12-25T10:06:56.785562+00:00"
   },
-  "lunchUpdatedAt": "2026-12-25T14:05:26.412Z",
+  "lunchUpdatedAt": "2026-12-25T14:20:26.811Z",
   "nowPlaying": {
     "album": null,
     "albumArtUrl": null,
@@ -143,22 +143,22 @@
     "progressMs": 152932,
     "track": "take me home (4 christmas)"
   },
-  "nowPlayingUpdatedAt": "2026-12-25T14:05:26.412Z",
-  "serverNowISO": "2026-12-25T14:05:31.405Z",
+  "nowPlayingUpdatedAt": "2026-12-25T14:20:26.811Z",
+  "serverNowISO": "2026-12-25T14:20:29.482Z",
   "station": {
-    "feelsLikeF": 31.1,
+    "feelsLikeF": 33.1,
     "humidityPct": 99,
     "lightningLastHour": 0,
-    "observedAtISO": "2026-12-25T14:04:11+00:00",
+    "observedAtISO": "2026-12-25T14:19:10+00:00",
     "precipTodayIn": 0,
-    "pressureMb": 1027.3,
+    "pressureMb": 1027.4,
     "stationName": "Valkeith Red Chairs",
-    "tempF": 31.1,
-    "uv": 0.19,
-    "windAvgMph": 0,
-    "windGustMph": 0
+    "tempF": 33.1,
+    "uv": 0.56,
+    "windAvgMph": 0.45,
+    "windGustMph": 1.79
   },
-  "stationUpdatedAt": "2026-12-25T14:05:26.412Z",
+  "stationUpdatedAt": "2026-12-25T14:20:26.811Z",
   "thermostat": {
     "humidityPct": 55,
     "mode": "Cool",
@@ -169,10 +169,10 @@
   },
   "thermostatUpdatedAt": "2026-11-28T00:05:40.500Z",
   "watering": {
-    "observedAt": "2026-12-25T08:05:14-06:00",
+    "observedAt": "2026-12-25T08:20:11.516685-06:00",
     "running": []
   },
-  "wateringUpdatedAt": "2026-12-25T14:05:26.412Z",
+  "wateringUpdatedAt": "2026-12-25T14:20:26.811Z",
   "weather": {
     "code": 0,
     "days": [
