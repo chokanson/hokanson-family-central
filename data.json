@@ -83,14 +83,14 @@
       }
     ]
   },
-  "agendaUpdatedAt": "2026-12-25T02:21:09.166Z",
+  "agendaUpdatedAt": "2026-12-25T02:35:24.555Z",
   "lock": {
     "battery": 100,
     "device": "Back Door Lock",
     "lock": "locked",
-    "observedAt": "2026-12-25T02:19:59+00:00"
+    "observedAt": "2026-12-25T02:35:04+00:00"
   },
-  "lockUpdatedAt": "2026-12-25T02:21:09.166Z",
+  "lockUpdatedAt": "2026-12-25T02:35:24.555Z",
   "lunch": {
     "date": "2027-01-04",
     "dayLabel": "Mon, Jan 4",
@@ -123,7 +123,7 @@
     ],
     "updatedAt": "2026-12-24T21:05:34.184120+00:00"
   },
-  "lunchUpdatedAt": "2026-12-25T02:21:09.166Z",
+  "lunchUpdatedAt": "2026-12-25T02:35:24.555Z",
   "nowPlaying": {
     "album": null,
     "albumArtUrl": null,
@@ -135,22 +135,22 @@
     "progressMs": 152932,
     "track": "take me home (4 christmas)"
   },
-  "nowPlayingUpdatedAt": "2026-12-25T02:21:09.166Z",
-  "serverNowISO": "2026-12-25T02:21:16.709Z",
+  "nowPlayingUpdatedAt": "2026-12-25T02:35:24.555Z",
+  "serverNowISO": "2026-12-25T02:35:28.574Z",
   "station": {
-    "feelsLikeF": 37.6,
-    "humidityPct": 72,
+    "feelsLikeF": 37.2,
+    "humidityPct": 73,
     "lightningLastHour": 0,
-    "observedAtISO": "2026-12-25T02:19:22+00:00",
+    "observedAtISO": "2026-12-25T02:34:21+00:00",
     "precipTodayIn": 0,
-    "pressureMb": 1024.2,
+    "pressureMb": 1024.4,
     "stationName": "Valkeith Red Chairs",
-    "tempF": 37.6,
+    "tempF": 37.2,
     "uv": 0,
     "windAvgMph": 0,
     "windGustMph": 0
   },
-  "stationUpdatedAt": "2026-12-25T02:21:09.166Z",
+  "stationUpdatedAt": "2026-12-25T02:35:24.555Z",
   "thermostat": {
     "humidityPct": 55,
     "mode": "Cool",
@@ -161,10 +161,10 @@
   },
   "thermostatUpdatedAt": "2026-11-28T00:05:40.500Z",
   "watering": {
-    "observedAt": "2026-12-24T20:20:54-06:00",
+    "observedAt": "2026-12-24T20:35:17-06:00",
     "running": []
   },
-  "wateringUpdatedAt": "2026-12-25T02:21:09.166Z",
+  "wateringUpdatedAt": "2026-12-25T02:35:24.555Z",
   "weather": {
     "code": 0,
     "days": [
@@ -205,11 +205,11 @@
         "sunset": "2026-12-27T17:30"
       }
     ],
-    "feelsLike": 36,
-    "humidity": 32,
-    "temp": 43,
+    "feelsLike": 35,
+    "humidity": 41,
+    "temp": 41,
     "windMph": 2
   },
   "weatherStale": false,
-  "weatherUpdatedAt": "2026-12-25T02:05:55.148Z"
+  "weatherUpdatedAt": "2026-12-25T02:35:27.829Z"
 }
