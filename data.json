@@ -131,14 +131,14 @@
       }
     ]
   },
-  "agendaUpdatedAt": "2026-12-27T11:50:38.985Z",
+  "agendaUpdatedAt": "2026-12-27T12:05:52.926Z",
   "lock": {
     "battery": 100,
     "device": "Back Door Lock",
     "lock": "unknown",
-    "observedAt": "2026-12-27T11:50:06+00:00"
+    "observedAt": "2026-12-27T12:05:02+00:00"
   },
-  "lockUpdatedAt": "2026-12-27T11:50:38.985Z",
+  "lockUpdatedAt": "2026-12-27T12:05:52.926Z",
   "lunch": {
     "date": "2027-01-04",
     "dayLabel": "Mon, Jan 4",
@@ -171,7 +171,7 @@
     ],
     "updatedAt": "2026-12-27T11:20:25.648375+00:00"
   },
-  "lunchUpdatedAt": "2026-12-27T11:50:38.985Z",
+  "lunchUpdatedAt": "2026-12-27T12:05:52.926Z",
   "nowPlaying": {
     "album": null,
     "albumArtUrl": null,
@@ -183,22 +183,22 @@
     "progressMs": 147130,
     "track": "Sioux Falls"
   },
-  "nowPlayingUpdatedAt": "2026-12-27T11:50:38.985Z",
-  "serverNowISO": "2026-12-27T11:50:44.534Z",
+  "nowPlayingUpdatedAt": "2026-12-27T12:05:52.926Z",
+  "serverNowISO": "2026-12-27T12:05:57.419Z",
   "station": {
-    "feelsLikeF": 52.3,
-    "humidityPct": 50,
+    "feelsLikeF": 52,
+    "humidityPct": 52,
     "lightningLastHour": 0,
-    "observedAtISO": "2026-12-27T11:49:27+00:00",
+    "observedAtISO": "2026-12-27T06:04:27-06:00",
     "precipTodayIn": 0,
-    "pressureMb": 1024.5,
+    "pressureMb": 1024.8,
     "stationName": "Valkeith Red Chairs",
-    "tempF": 52.3,
+    "tempF": 52,
     "uv": 0,
-    "windAvgMph": 3.13,
-    "windGustMph": 5.59
+    "windAvgMph": 2.68,
+    "windGustMph": 4.25
   },
-  "stationUpdatedAt": "2026-12-27T11:50:38.985Z",
+  "stationUpdatedAt": "2026-12-27T12:05:52.926Z",
   "thermostat": {
     "humidityPct": 55,
     "mode": "Cool",
@@ -209,10 +209,10 @@
   },
   "thermostatUpdatedAt": "2026-11-28T00:05:40.500Z",
   "watering": {
-    "observedAt": "2026-12-27T05:50:20-06:00",
+    "observedAt": "2026-12-27T06:05:19-06:00",
     "running": []
   },
-  "wateringUpdatedAt": "2026-12-27T11:50:38.985Z",
+  "wateringUpdatedAt": "2026-12-27T12:05:52.926Z",
   "weather": {
     "code": 0,
     "days": [
