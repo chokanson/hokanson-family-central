@@ -179,14 +179,14 @@
       }
     ]
   },
-  "agendaUpdatedAt": "2027-01-01T04:20:52.572Z",
+  "agendaUpdatedAt": "2027-01-01T04:35:15.716Z",
   "lock": {
     "battery": 100,
     "device": "Back Door Lock",
     "lock": "unlocked",
-    "observedAt": "2027-01-01T04:20:06+00:00"
+    "observedAt": "2027-01-01T04:34:56+00:00"
   },
-  "lockUpdatedAt": "2027-01-01T04:20:52.572Z",
+  "lockUpdatedAt": "2027-01-01T04:35:15.716Z",
   "lunch": {
     "date": "2027-01-04",
     "dayLabel": "Mon, Jan 4",
@@ -219,7 +219,7 @@
     ],
     "updatedAt": "2026-12-31T22:50:09.697144+00:00"
   },
-  "lunchUpdatedAt": "2027-01-01T04:20:52.572Z",
+  "lunchUpdatedAt": "2027-01-01T04:35:15.716Z",
   "nowPlaying": {
     "album": null,
     "albumArtUrl": null,
@@ -231,22 +231,22 @@
     "progressMs": 76767,
     "track": "Where It Starts"
   },
-  "nowPlayingUpdatedAt": "2027-01-01T04:20:52.572Z",
-  "serverNowISO": "2027-01-01T04:20:57.511Z",
+  "nowPlayingUpdatedAt": "2027-01-01T04:35:15.716Z",
+  "serverNowISO": "2027-01-01T04:35:18.312Z",
   "station": {
-    "feelsLikeF": 62.1,
+    "feelsLikeF": 61.9,
     "humidityPct": 99,
     "lightningLastHour": 0,
-    "observedAtISO": "2027-01-01T04:19:43+00:00",
+    "observedAtISO": "2027-01-01T04:34:43+00:00",
     "precipTodayIn": 0,
-    "pressureMb": 1017.6,
+    "pressureMb": 1017.5,
     "stationName": "Valkeith Red Chairs",
-    "tempF": 62.1,
+    "tempF": 61.9,
     "uv": 0,
-    "windAvgMph": 0,
-    "windGustMph": 1.34
+    "windAvgMph": 0.89,
+    "windGustMph": 2.24
   },
-  "stationUpdatedAt": "2027-01-01T04:20:52.572Z",
+  "stationUpdatedAt": "2027-01-01T04:35:15.716Z",
   "thermostat": {
     "humidityPct": 55,
     "mode": "Cool",
@@ -257,10 +257,10 @@
   },
   "thermostatUpdatedAt": "2026-11-28T00:05:40.500Z",
   "watering": {
-    "observedAt": "2026-12-31T22:20:28-06:00",
+    "observedAt": "2026-12-31T22:35:08-06:00",
     "running": []
   },
-  "wateringUpdatedAt": "2027-01-01T04:20:52.572Z",
+  "wateringUpdatedAt": "2027-01-01T04:35:15.716Z",
   "weather": {
     "code": 0,
     "days": [
